@@ -20,7 +20,7 @@ PIN  7 = i7;
 PIN  8 = i8;
 PIN  9 = CLK;
 PIN  11 = OE;
-PIN  12 = i12;
+PIN  12 = _32BIT_EN;
 PIN  19 = _RESET;
 
 /* OUTPUT PINS */
@@ -53,8 +53,8 @@ PIN  18 = MA_S0;
          (!_CAS & !_RAS & !MA_S0 & _RESET) #
          (rf15 & !_CAS & !_RAS & _RESET);
 
-!_RAS.D = (!_CPU_MEMRW & !_ADS & !AEN_BUF & !i7 & i8 & !CLK & !i12 & MAENA_BA & rf15 & _CAS & MA_S0 & _RESET) #
-         (!_CPU_MEMRW & !AEN_BUF & !i6 & i8 & !CLK & !i12 & MAENA_BA & rf15 & _CAS & MA_S0 & _RESET) #
+!_RAS.D = (!_CPU_MEMRW & !_ADS & !AEN_BUF & !i7 & i8 & !CLK & !_32BIT_EN & MAENA_BA & rf15 & _CAS & MA_S0 & _RESET) #
+         (!_CPU_MEMRW & !AEN_BUF & !i6 & i8 & !CLK & !_32BIT_EN & MAENA_BA & rf15 & _CAS & MA_S0 & _RESET) #
          (!i4 & !CLK & !MAENA_BA & rf15 & _CAS & MA_S0 & _RESET) #
          (rf15 & !_RAS & !MA_S0 & _RESET) #
          (rf15 & _CAS & !_RAS & _RESET);

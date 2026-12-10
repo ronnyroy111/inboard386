@@ -13,7 +13,7 @@ Device     G16V8;
 PIN  1 = CLK2;
 PIN  2 = _ADS;
 PIN  3 = _READY;
-PIN  4 = i4;
+PIN  4 = _32BIT_EN;
 PIN  5 = i5;
 PIN  6 = i6;
 PIN  7 = _CPU_MEMRW;
@@ -24,7 +24,7 @@ PIN  12 = i12;
 
 /* OUTPUT PINS */
 PIN  13 = rf13;
-PIN  14 = MEMLE;
+PIN  14 = MEML_OE;
 PIN  15 = rf15;
 PIN  16 = rf16;
 PIN  17 = rf17;
@@ -33,21 +33,21 @@ PIN  19 = o19;
 
 /* LOGIC EQUATIONS */
 
-!rf13.D = (!_ADS & i5 & _CPU_MEMRW & !CLK & !MEMLE & !rf16 & rf17 & rf18) #
-         (!_ADS & i4 & i5 & !CLK & !MEMLE & !rf16 & rf17 & rf18) #
+!rf13.D = (!_ADS & i5 & _CPU_MEMRW & !CLK & !MEML_OE & !rf16 & rf17 & rf18) #
+         (!_ADS & _32BIT_EN & i5 & !CLK & !MEML_OE & !rf16 & rf17 & rf18) #
          (!_ADS & !_READY & i5 & _CPU_MEMRW & !CLK & rf17 & rf18) #
-         (!_ADS & !_READY & i4 & i5 & !CLK & rf17 & rf18) #
+         (!_ADS & !_READY & _32BIT_EN & i5 & !CLK & rf17 & rf18) #
          (!_ADS & i5 & _CPU_MEMRW & !rf13 & rf17) #
-         (!_ADS & i4 & i5 & !rf13 & rf17) #
+         (!_ADS & _32BIT_EN & i5 & !rf13 & rf17) #
          (CLK & !rf13) #
          (_READY & !rf13);
 
-!MEMLE.D = (!_READY & !CLK) #
-         (W_R & !MEMLE) #
+!MEML_OE.D = (!_READY & !CLK) #
+         (W_R & !MEML_OE) #
          (rf16) #
-         (CLK & !MEMLE) #
-         (!i12 & !MEMLE & rf17) #
-         (_ADS & !MEMLE & rf17);
+         (CLK & !MEML_OE) #
+         (!i12 & !MEML_OE & rf17) #
+         (_ADS & !MEML_OE & rf17);
 
 !rf15.D = (!_READY & !CLK & rf15) #
          (i6 & !rf15) #
@@ -55,25 +55,25 @@ PIN  19 = o19;
 
 !rf16.D = (!W_R & !rf16) #
          (!_READY & !CLK) #
-         (MEMLE) #
+         (MEML_OE) #
          (CLK & !rf16) #
          (!i12 & !rf16 & rf17) #
          (_ADS & !rf16 & rf17);
 
-!rf17.D = (!_ADS & !_READY & !CLK & i12 & MEMLE & !rf16 & rf17) #
-         (!_ADS & !_READY & !CLK & i12 & !MEMLE & rf16 & rf17) #
-         (!_ADS & _READY & !CLK & i12 & !MEMLE & !rf16 & rf17) #
+!rf17.D = (!_ADS & !_READY & !CLK & i12 & MEML_OE & !rf16 & rf17) #
+         (!_ADS & !_READY & !CLK & i12 & !MEML_OE & rf16 & rf17) #
+         (!_ADS & _READY & !CLK & i12 & !MEML_OE & !rf16 & rf17) #
          (_READY & !rf15 & !rf16 & !rf17) #
-         (_READY & !MEMLE & !rf15 & !rf17) #
+         (_READY & !MEML_OE & !rf15 & !rf17) #
          (CLK & !rf16 & !rf17) #
-         (CLK & !MEMLE & !rf17);
+         (CLK & !MEML_OE & !rf17);
 
 !rf18.D = (!_ADS & !_READY & i5 & _CPU_MEMRW & !CLK & !rf13 & rf17) #
-         (!_ADS & !_READY & i4 & i5 & !CLK & !rf13 & rf17) #
+         (!_ADS & !_READY & _32BIT_EN & i5 & !CLK & !rf13 & rf17) #
          (CLK & !rf13 & !rf18) #
          (_READY & !rf13 & !rf18);
 
-!o19 = (!MEMLE & !rf16) #
+!o19 = (!MEML_OE & !rf16) #
        (rf17) #
        (i5) #
        (!i12);

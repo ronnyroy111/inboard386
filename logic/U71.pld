@@ -21,7 +21,7 @@ PIN  8 = A23;
 PIN  9 = i9;
 PIN  10 = W_R;
 PIN  11 = DACK0;
-PIN  14 = ROMCACHE;
+PIN  14 = ROMSHADOW;
 PIN  23 = _A20EN;
 PIN  13 = i13;
 PIN  16 = MAENA_BA;
@@ -57,19 +57,19 @@ PIN  22 = RAS_EN_1M_2;
        (A21 & !A19) #
        (!A20 & !A19);
 
-!_32BIT_EN = (A18 & A17 & A16 & !W_R & i13 & ROMCACHE) #
+!_32BIT_EN = (A18 & A17 & A16 & !W_R & i13 & ROMSHADOW) #
        (!A18 & !A17 & !A23 & i13) #
        (A20 & !A23 & i13 & !_A20EN) #
        (!A19 & !A23 & i13) #
        (A22 & !A23 & i13) #
-       (A23 & i13 & ROMCACHE) #
+       (A23 & i13 & ROMSHADOW) #
        (A21 & !A23 & i13);
 
-!RAS_EN_SYS = (A22 & A21 & A20 & A19 & A18 & A17 & A16 & A23 & i9 & !W_R & ROMCACHE) #
+!RAS_EN_SYS = (A22 & A21 & A20 & A19 & A18 & A17 & A16 & A23 & i9 & !W_R & ROMSHADOW) #
        (!A22 & !A21 & !A19 & !A18 & !A23 & i9) #
        (!A22 & !A21 & !A23 & i9 & _A20EN) #
        (!A22 & !A21 & !A20 & !A23 & i9) #
-       (A22 & !A21 & A20 & A19 & !A23 & i9 & !ROMCACHE) #
+       (A22 & !A21 & A20 & A19 & !A23 & i9 & !ROMSHADOW) #
        (!MAENA_BA);
 
 !RAS_EN_1M_1 = (DACK0 & !MAENA_BA) #

@@ -21,7 +21,7 @@ PIN  8 = A23;
 PIN  9 = i9;
 PIN  10 = W_R;
 PIN  11 = DACK0;
-PIN  14 = ROMCACHE;
+PIN  14 = ROMSHADOW;
 PIN  23 = _A20EN;
 PIN  13 = i13;
 PIN  16 = MAENA_BA;
@@ -53,7 +53,7 @@ PIN  22 = 4MB_3;
 !_32BIT_EN = (
        (!A23 & !A22 & !A21 & !A20 & !A19 & i13) #                                          //00000-7FFFF        0-512k
        (!A23 & !A22 & !A21 & !A20 & A19 & !A18 & !A17 & i13) #                             //80000-9FFFF        512-640k
-       (!A23 & !A22 & !A21 & !A20 & A19 & A18 & A17 & A16 & !W_R & ROMCACHE &i13) #        //F0000-FFFFF        960-1024k
+       (!A23 & !A22 & !A21 & !A20 & A19 & A18 & A17 & A16 & !W_R & ROMSHADOW &i13) #        //F0000-FFFFF        960-1024k
        (!A23 & !A22 & !A21 & A20 & !A19 & i13) #                                           //100000-17FFFF      1024-1536k
        (!A23 & !A22 & !A21 & A20 & A19 & !A18 & !A17 & i13) #                              //180000-19FFFF      1536-1664k
        (!A23 & !A22 & !A21 & A20 & A19 & !_A20EN & i13) #                                  //180000-1FFFFF      1536-2028k
@@ -62,15 +62,15 @@ PIN  22 = 4MB_3;
        (A23 & !A22 & i13) #                                                                //800000-BFFFFF      8-12M
        (A23 & !A21 & i13) #                                                                //C00000-DFFFFF      12-14M
        (A23 & !A20 & i13) #                                                                //E00000-EFFFFF      14-15M
-       (A23 & ROMCACHE & i13)                                                              //F00000-FFFFFF      15-16M
+       (A23 & ROMSHADOW & i13)                                                              //F00000-FFFFFF      15-16M
        );
 
 //1MB onboard
-!RAS_EN_SYS = (A23 & A22 & A21 & A20 & A19 & A18 & A17 & A16 & i9 & !W_R & ROMCACHE) #     //FF0000-FFFFFF
+!RAS_EN_SYS = (A23 & A22 & A21 & A20 & A19 & A18 & A17 & A16 & i9 & !W_R & ROMSHADOW) #     //FF0000-FFFFFF
        (!A23 & !A22 & !A21 & !A19 & !A18 & i9) #                                           //000000-3FFFF, 100000-13FFFF
        (!A23 & !A22 & !A21 & i9 & _A20EN) #                                                //000000-1FFFFF
        (!A23 & !A22 & !A21 & !A20 & i9) #                                                  //000000-0FFFFF
-       //(!A23 & A22 & !A21 & A20 & A19 & i9 & !ROMCACHE) #                                //580000-5FFFFF
+       (A23 & A22 & !A21 & A20 & A19 & i9 & !ROMSHADOW) #                                //D80000-DFFFFF
        (!MAENA_BA);
 
 //1MB ext1

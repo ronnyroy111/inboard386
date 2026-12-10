@@ -44,12 +44,12 @@ IO.oe = i6;
 !o17 = (IO & !o17) #
        (!i5);
 
-!o18 = (BA19 & !BA18 & !BA17 & !_SMEMW & AEN) #
-       (BA19 & !BA18 & !BA17 & !_SMEMR & AEN) #
-       (!BA19 & BA18 & !_SMEMW & AEN) #
-       (!BA19 & BA18 & !_SMEMR & AEN) #
-       (!_SMEMW & AEN & DACK0) #
-       (!_SMEMR & AEN & DACK0);
+!o18 = (BA19 & !BA18 & !BA17 & !_SMEMW & AEN) #  //512k-640k
+       (BA19 & !BA18 & !BA17 & !_SMEMR & AEN) #  //512k-640k
+       (!BA19 & BA18 & !_SMEMW & AEN) #          //256k-512k
+       (!BA19 & BA18 & !_SMEMR & AEN) #          //256k-512k
+       (!_SMEMW & AEN & DACK0) #                 //refresh
+       (!_SMEMR & AEN & DACK0);                  //refresh
 
 !NMI = (!o17) #
        (!i4);
