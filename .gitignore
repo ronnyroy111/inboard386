@@ -1,7 +1,15 @@
+#autosaves
 inboard386/inboard386-backups/*
+486_adapter/486_adapter-backups/*
+mem/mem-backups/*
+
+#misc
 inboard386/.history/
 inboard386/.history_trim/
 repair/
+bracket/blende
+logic/U98_301317.bin.*
+
 # Temporary files
 inboard386/*.000
 inboard386/*.bak
@@ -40,11 +48,20 @@ prom/.~lock*
 inboard386/*.xcf
 inboard386/*.pdf
 
+#INBRDPC.SYS mods
+*.SYS
+
 #gerber files
 inboard386/*.zip
 inboard386/gerber
 prom/*.zip
 prom/gerber
+486_adapter/*.zip
+486_adapter/gerber
+mem/*.zip
+mem/gerber
 
-
-
+#verilog stuff
+*.v
+*vcd
+*.gtkw
