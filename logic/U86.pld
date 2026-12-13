@@ -13,7 +13,7 @@ Device     G16V8;
 PIN  1 = 8088D_CP;
 PIN  2 = DB2B;
 PIN  3 = A5;
-PIN  4 = i4;
+PIN  4 = i4;  //U84_o19
 PIN  5 = RESET88;
 PIN  6 = A1;
 PIN  7 = A0;

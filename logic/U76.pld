@@ -14,13 +14,13 @@ PIN  1 = CLK2;
 PIN  2 = _ADS;
 PIN  3 = _READY;
 PIN  4 = _32BIT_EN;
-PIN  5 = i5;
-PIN  6 = i6;
+PIN  5 = i5;         // U84_o16
+PIN  6 = i6;         // U63A_Q
 PIN  7 = _CPU_MEMRW;
 PIN  8 = W_R;
 PIN  9 = CLK;
 PIN  11 = OE;
-PIN  12 = i12;
+PIN  12 = i12;       // U84_o18
 
 /* OUTPUT PINS */
 PIN  13 = rf13;

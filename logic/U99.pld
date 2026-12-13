@@ -14,12 +14,12 @@ PIN  1 = A1;
 PIN  2 = A0;
 PIN  3 = BA01;
 PIN  4 = BA00;
-PIN  5 = i5;
-PIN  6 = i6;
+PIN  5 = i5;         // U76_o13
+PIN  6 = i6;         // U60B_o6
 PIN  7 = _SMEMW;
 PIN  8 = _SMEMR;
 PIN  9 = W_R;
-PIN  11 = i11;
+PIN  11 = i11;       // U58D_o11
 PIN  13 = _CAS;
 
 /* OUTPUT PINS */

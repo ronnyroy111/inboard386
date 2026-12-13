@@ -15,10 +15,10 @@ PIN  2 = _BE3;
 PIN  3 = _BE2;
 PIN  4 = _BE1;
 PIN  5 = _BE0;
-PIN  6 = i6;
-PIN  7 = i7;
-PIN  8 = i8;
-PIN  9 = i9;
+PIN  6 = i6;    // U76_o18
+PIN  7 = i7;    // U93A_Q
+PIN  8 = i8;    // U58A_o3
+PIN  9 = i9;    // U92A_Q
 PIN  11 = OE;
 
 /* OUTPUT PINS */

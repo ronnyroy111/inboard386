@@ -20,8 +20,8 @@ PIN  7 = A8;
 PIN  8 = A7;
 PIN  9 = A6;
 PIN  11 = A5;
-PIN  13 = i13;
-PIN  14 = i14;
+PIN  13 = i13;       // U74_o17
+PIN  14 = i14;       // U71_o13
 
 /* OUTPUT PINS */
 PIN  12 = _CPU_MEMRW;

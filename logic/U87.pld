@@ -13,15 +13,15 @@ Device     G16V8;
 PIN  1 = BA19;
 PIN  2 = BA18;
 PIN  3 = BA17;
-PIN  4 = i4;
-PIN  5 = i5;
-PIN  6 = i6;
+PIN  4 = i4;         // U86_o14
+PIN  5 = i5;         // U102_o13
+PIN  6 = i6;         // U45B__Q
 PIN  7 = _SMEMW;
 PIN  8 = _SMEMR;
 PIN  9 = AEN;
 PIN  11 = DACK0;
-PIN  13 = i13;
-PIN  14 = i14;
+PIN  13 = i13;       // U80_TC
+PIN  14 = i14;       // U66B_Q
 
 /* OUTPUT PINS */
 PIN  12 = DB_EN;

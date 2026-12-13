@@ -13,11 +13,11 @@ Device     G16V8;
 PIN  1 = CLK2;
 PIN  2 = _CPU_MEMRW;
 PIN  3 = _ADS;
-PIN  4 = i4;
+PIN  4 = i4;    // U62B_Q
 PIN  5 = AEN_BUF;
-PIN  6 = i6;
-PIN  7 = i7;
-PIN  8 = i8;
+PIN  6 = i6;    // U76_o17
+PIN  7 = i7;    // U58D_o11
+PIN  8 = i8;    // U80_TC
 PIN  9 = CLK;
 PIN  11 = OE;
 PIN  12 = _32BIT_EN;

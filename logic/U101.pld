@@ -10,17 +10,17 @@ Device     G16V8;
 //          16R4
 
 /* INPUT PINS */
-PIN  1 = i1;
+PIN  1 = i1;         // U75_o13    clock
 PIN  2 = A6;
 PIN  3 = A9;
-PIN  4 = i4;
+PIN  4 = i4;         // U84_o15
 PIN  5 = _BE1;
-PIN  6 = i6;
+PIN  6 = i6;         // U84_o16
 PIN  7 = ROMCACHE;
 PIN  8 = _387_ERR;
 PIN  9 = INTR88;
 PIN  11 = OE;
-PIN  12 = i12;
+PIN  12 = i12;       // U75_o15
 PIN  18 = i18; //unused
 
 /* OUTPUT PINS */

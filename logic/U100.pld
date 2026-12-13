@@ -10,8 +10,8 @@ Device     G16V8;
 //          16L8
 
 /* INPUT PINS */
-PIN  1 = i1;         //1x111x11    DD/DF/FD/FFh
-PIN  2 = i2;         //20-3F/60-7Fh
+PIN  1 = i1;         // U79A_o8     1x111x11    DD/DF/FD/FFh
+PIN  2 = i2;         // U84_o15     20-3F/60-7Fh
 PIN  3 = W_R;
 PIN  4 = RESET88;
 PIN  5 = 8088_ALE;
@@ -20,11 +20,11 @@ PIN  7 = A0;
 PIN  8 = A2;
 PIN  9 = A6;
 PIN  11 = _CLK88;
-PIN  14 = i14;
+PIN  14 = i14;       // U97_o12
 
 /* OUTPUT PINS */
 PIN  12 = AtoAD;
-PIN  13 = o13;
+PIN  13 = DRAM_EN;
 PIN  15 = 8088D_OE;
 PIN  16 = 8088D_CP;
 PIN  17 = o17;
@@ -35,16 +35,16 @@ PIN  19 = o19;
 
 !AtoAD = (8088_ALE);
 
-!o13 = (!A6 & !o13) #                                          //60H Write latch?
-       (A0 & !o13) #
-       (A1 & !o13) #
-       (!o13 & !8088D_CP) #
-       (!W_R & !o13) #
-       (i2 & !o13) #
+!DRAM_EN = (!A6 & !DRAM_EN) #                                          //60H Write latch?
+       (A0 & !DRAM_EN) #
+       (A1 & !DRAM_EN) #
+       (!DRAM_EN & !8088D_CP) #
+       (!W_R & !DRAM_EN) #
+       (i2 & !DRAM_EN) #
        (RESET88);
 
-o13 = RESET88 #
-       (!o13 & (!A6 # A0 # A1 # !8088D_CP # !W_R # i2));
+DRAM_EN = RESET88 #
+       (!DRAM_EN & (!A6 # A0 # A1 # !8088D_CP # !W_R # i2));
 
 !8088D_OE = (!8088_ALE & !i14);
 

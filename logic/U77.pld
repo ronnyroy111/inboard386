@@ -10,16 +10,16 @@ Device     G16V8;
 //          16L8
 
 /* INPUT PINS */
-PIN  1 = i1;
-PIN  2 = i2;
-PIN  3 = i3;
-PIN  4 = i4;
+PIN  1 = i1;         // U70_o13
+PIN  2 = i2;         // U70_o12
+PIN  3 = i3;         // U102_o15
+PIN  4 = i4;         // U92A_Q
 PIN  5 = A1;
 PIN  6 = A0;
-PIN  7 = i7;
+PIN  7 = i7;         // U76_o13
 PIN  8 = M_IO;
 PIN  9 = D_C;
-PIN  11 = i11;
+PIN  11 = i11;       // U99_14
 PIN  16 = _CLK88;
 
 /* OUTPUT PINS */

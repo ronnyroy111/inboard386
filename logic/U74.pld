@@ -12,8 +12,8 @@ Device     G16V8;
 /* INPUT PINS */
 PIN  1 = CLK2;
 PIN  2 = _RESET;
-PIN  3 = i3;
-PIN  4 = i4;
+PIN  3 = i3;  // U58D_o11
+PIN  4 = i4;  // U84_o17
 PIN  5 = A2;
 PIN  6 = CLK;
 PIN  7 = _ADS;

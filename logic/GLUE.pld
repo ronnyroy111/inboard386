@@ -1,0 +1,96 @@
+
+
+/* LOGIC EQUATIONS */
+
+U43D_o11 = (U65C_o8 # MP03_H);
+
+U58A_o3 = (AEN # U102_o19);
+
+U58D_o11 = (MEML_OE # U76_o16);
+
+U60B_o6 = !(MAEN_A_BA & U102_o15);
+
+DACK0 = !_DACK0;
+
+ERROR387 = !_ERROR387;
+
+PEREQ = (PEREQ387 # (387_ERR & _BUSY387));
+//U94B_o6 = (387_ERR & _BUSY387);
+
+_BUSY = (_387_ERR & (_BUSY387 & U74_o12));
+//U94C_o8 = (_BUSY387 & U74_o12);
+
+
+
+U45B__Q = !U45B_Q;      //no direct _Q on atmel registers
+U45B_Q.D = U43D_o11;
+U45B_Q.CK = _CAS;
+U45B_Q.SP = !U75_o13;   //active low on 74F74
+
+U62B_Q.D = U87_o18;
+U62B_Q.CK = CLK;
+U62B_Q.SP = !_RESET;    //active low on 74F74
+
+U63A_Q.D = U70_o14;
+U63A_Q.CK = CLK;
+U63A_Q.SP = !_RESET;    //active low on 74F74
+
+U66A_Q.D = RESET88;
+U66A_Q.CK = CLK2;
+
+U66B_Q.D = U87_o15;
+U66B_Q.CK = CLK;
+
+U92A_Q.D = READY;
+U92A_Q.CK = CLK88_BUF;
+U92A_Q.AR = !U70_o13;   //active low on 74F74
+
+U93A_Q.D = U76_o13;
+U93A_Q.CK = CLK88_BUF;
+
+U93B_Q.D = _LOCK;
+U93B_Q.CK = CLK88_BUF;
+
+_LOCK88.D = U93B_Q;
+_LOCK88.CK = _CLK88;
+
+_RESET = !RESET;        //no direct _Q on atmel registers
+RESET.D = U66A_Q;
+RESET.CK = CLK2;
+
+AEN_BUF.D = AEN;
+AEN_BUF.CK = CLK;
+AEN_BUF.AR = !_RESET;   //active low on 74F74
+
+CLK.D = !CLK;
+CLK.CK = CLK2;
+CLK.AR = !_RESET;       //active low on 74F74
+
+_387_ERR = !387_ERR;    //no direct _Q on atmel registers
+_387_ERR.D = 0;         //tied to GND
+_387_ERR.CK = ERROR387;
+_387_ERR.SP = FPU_STAT_SET;
+
+
+
+
+
+MA0 = (BA02 & MA_S0 & !MAENA_BA) # 
+      (BA09 & !MA_S0 & !MAENA_BA) #
+      (A2 & MA_S0 & MAENA_BA) #
+      (A9 & !MA_S0 & MAENA_BA);
+
+MA1 = (BA03 & MA_S0 & !MAENA_BA) # 
+      (BA10 & !MA_S0 & !MAENA_BA) #
+      (A3 & MA_S0 & MAENA_BA) #
+      (A10 & !MA_S0 & MAENA_BA);
+
+MA2 = (BA04 & MA_S0 & !MAENA_BA) # 
+      (BA11 & !MA_S0 & !MAENA_BA) #
+      (A4 & MA_S0 & MAENA_BA) #
+      (A11 & !MA_S0 & MAENA_BA);
+
+MA3 = (BA05 & MA_S0 & !MAENA_BA) # 
+      (BA12 & !MA_S0 & !MAENA_BA) #
+      (A5 & MA_S0 & MAENA_BA) #
+      (A12 & !MA_S0 & MAENA_BA);

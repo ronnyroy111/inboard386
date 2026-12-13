@@ -14,11 +14,11 @@ PIN  1 = _CLK88;
 PIN  2 = AEN;
 PIN  3 = M_IO;
 PIN  4 = RESET88;
-PIN  5 = i5;
-PIN  6 = i6;
+PIN  5 = i5;  // U100_o19
+PIN  6 = i6;  // U100_o18
 PIN  7 = DB5B;
 PIN  8 = DB1B;
-PIN  9 = i9;
+PIN  9 = i9;  // U70_o19
 PIN  11 = OE;
 PIN  12 = M_IO_L;
 
