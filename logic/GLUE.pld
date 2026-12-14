@@ -6,13 +6,27 @@ U43D_o11 = (U65C_o8 # MP03_H);
 
 U58A_o3 = (AEN # U102_o19);
 
+U58B_o6 = (A30L # U77_o12);
+
 U58D_o11 = (MEML_OE # U76_o16);
 
 U60B_o6 = !(MAEN_A_BA & U102_o15);
 
+U60D_o11 =!(MAENA_BA & U76_o19);
+
+U65C_o8 = !(MAENA_BA & U99_o14);
+
+U94A_o3 = (8088_AD1 & U97_o19);
+
+_A30L = !A30L;
+
 DACK0 = !_DACK0;
 
 ERROR387 = !_ERROR387;
+
+_NA = !(U76_o15 & U69_Q5);
+
+_READY = (U76_o15 & _READYO & U60D_o11 & U45A_Q);
 
 PEREQ = (PEREQ387 # (387_ERR & _BUSY387));
 //U94B_o6 = (387_ERR & _BUSY387);
@@ -21,6 +35,10 @@ _BUSY = (_387_ERR & (_BUSY387 & U74_o12));
 //U94C_o8 = (_BUSY387 & U74_o12);
 
 
+
+U45A_Q.D = U70_o19;
+U45A_Q.CK = CLK;
+U45A_Q.SP = U76_o15;
 
 U45B__Q = !U45B_Q;      //no direct _Q on atmel registers
 U45B_Q.D = U43D_o11;
@@ -73,24 +91,67 @@ _387_ERR.SP = FPU_STAT_SET;
 
 
 
+U97_o12.L = U99_o14;
+U97_o12.LE = 8088_ALE;
+
+M_IO_L.L = M_IO;
+M_IO_L.LE = 8088_ALE;
+
+A30L.L = A30;
+A30L.LE = 8088_ALE;
+
+U97_o19.L = U100_o17;
+U97_o19.LE = 8088_ALE;
 
 
-MA0 = (BA02 & MA_S0 & !MAENA_BA) # 
+
+!MA0 = (BA02 & MA_S0 & !MAENA_BA) # 
       (BA09 & !MA_S0 & !MAENA_BA) #
       (A2 & MA_S0 & MAENA_BA) #
       (A9 & !MA_S0 & MAENA_BA);
 
-MA1 = (BA03 & MA_S0 & !MAENA_BA) # 
+!MA1 = (BA03 & MA_S0 & !MAENA_BA) # 
       (BA10 & !MA_S0 & !MAENA_BA) #
       (A3 & MA_S0 & MAENA_BA) #
       (A10 & !MA_S0 & MAENA_BA);
 
-MA2 = (BA04 & MA_S0 & !MAENA_BA) # 
+!MA2 = (BA04 & MA_S0 & !MAENA_BA) # 
       (BA11 & !MA_S0 & !MAENA_BA) #
       (A4 & MA_S0 & MAENA_BA) #
       (A11 & !MA_S0 & MAENA_BA);
 
-MA3 = (BA05 & MA_S0 & !MAENA_BA) # 
+!MA3 = (BA05 & MA_S0 & !MAENA_BA) # 
       (BA12 & !MA_S0 & !MAENA_BA) #
       (A5 & MA_S0 & MAENA_BA) #
       (A12 & !MA_S0 & MAENA_BA);
+
+!MA4 = (BA06 & MA_S0 & !MAENA_BA) # 
+      (BA13 & !MA_S0 & !MAENA_BA) #
+      (A6 & MA_S0 & MAENA_BA) #
+      (A13 & !MA_S0 & MAENA_BA);
+
+!MA5 = (BA07 & MA_S0 & !MAENA_BA) # 
+      (BA14 & !MA_S0 & !MAENA_BA) #
+      (A7 & MA_S0 & MAENA_BA) #
+      (A14 & !MA_S0 & MAENA_BA);
+
+MA6 = (_MA6b & MA_S0 & !MAENA_BA) # 
+      (BA17 & !MA_S0 & !MAENA_BA) #
+      (A15 & MA_S0 & MAENA_BA) #
+      (A17 & !MA_S0 & MAENA_BA);
+
+MA7 = (_MA7b & MA_S0 & !MAENA_BA) # 
+      (_MA7a & !MA_S0 & !MAENA_BA) #
+      (A16 & MA_S0 & MAENA_BA) #
+      (_MA7c & !MA_S0 & MAENA_BA);
+
+!MA8 = (BA08 & MA_S0 & !MAENA_BA) # 
+      (BA19 & !MA_S0 & !MAENA_BA) #
+      (A8 & MA_S0 & MAENA_BA) #
+      (_MA8a & !MA_S0 & MAENA_BA);
+
+!MA9 = ('b'0 & MA_S0 & !MAENA_BA) # 
+      ('b'0 & !MA_S0 & !MAENA_BA) #
+      (A21 & MA_S0 & MAENA_BA) #
+      (A20 & !MA_S0 & MAENA_BA);
+
